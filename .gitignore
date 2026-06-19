@@ -1,0 +1,33 @@
+# Quartus generated build artifacts
+db/
+incremental_db/
+output_files/
+*.rpt
+*.summary
+*.done
+*.pin
+*.sof
+*.pof
+*.jic
+*.cdf
+*.qws
+
+# Simulation artifacts
+a.out
+*.vcd
+*.fst
+transcript
+modelsim.ini
+simulation/
+
+# Local/reference materials
+manual/
+reference/
+presentation/
+tools/*.exe
+
+# OS/editor files
+Thumbs.db
+.DS_Store
+*.bak
+*.tmp
