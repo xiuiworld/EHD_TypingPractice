@@ -10,6 +10,7 @@ The system receives PS/2 keyboard input, renders a typing practice screen over V
 - Default session length is 3 minutes.
 - Start typing with `Enter`.
 - Display target text and user input on a 640x480 VGA monitor.
+- Show the current input position with a white `_` cursor.
 - Color typed input characters by result:
   - green: correct
   - red: incorrect

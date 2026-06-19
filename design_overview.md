@@ -22,6 +22,7 @@
 - VGA 입력 줄에서는 타이핑된 글자를 문자별로 채점 색상으로 표시합니다.
   - 정답: 초록
   - 오답: 빨강
+  - 현재 입력 위치: 흰색 `_` 커서
   - 목표 본문 줄은 기존 흰색 표시 유지
 
 ## 모듈 구조
@@ -109,6 +110,7 @@ de2_typing_system_top
   - 1행: 시간/WPM/ACC
   - 4/5행부터 4행 간격으로 목표 문장/사용자 입력 쌍 표시
   - 입력 줄의 입력된 글자는 정답이면 초록색, 오답이면 빨간색으로 표시
+  - 현재 입력 위치는 입력 줄 위에 흰색 `_` 커서로 표시
   - 본문 줄은 채점 색상을 적용하지 않고 기본 흰색으로 표시
   - 화면 마지막 줄의 별도 결과 표시는 사용하지 않음
 
@@ -128,7 +130,7 @@ de2_typing_system_top
 
 - `top_typing_system.v` 내부 `clk_25mhz`가 `vga_sync_gen`, `vga_text_renderer`, 외부 `vga_clk`를 모두 구동합니다.
 - `de2_typing_system_top.v`는 `vga_clk`를 그대로 `VGA_CLK`에 연결합니다.
-- 기본 색상은 흰색 글자/검은 배경입니다. `top_typing_system.v`가 입력 줄(`vga_user_line`)에서만 `typing_datapath.v`의 match/touched 정보를 보고 foreground 색상을 초록/빨강으로 바꿉니다. `map.rpt`에서 `VGA_R/G/B`가 모두 `stuck at GND`로 나오면 폰트 ROM 초기화가 실패한 상태일 가능성이 큽니다.
+- 기본 색상은 흰색 글자/검은 배경입니다. `top_typing_system.v`가 입력 줄(`vga_user_line`)에서만 현재 커서 셀은 흰색 `_`로 표시하고, 입력된 글자는 `typing_datapath.v`의 match/touched 정보를 보고 foreground 색상을 초록/빨강으로 바꿉니다. `map.rpt`에서 `VGA_R/G/B`가 모두 `stuck at GND`로 나오면 폰트 ROM 초기화가 실패한 상태일 가능성이 큽니다.
 - 본문은 모니터에서 잘리는 오른쪽 끝을 피하기 위해 64자 단위로 끊습니다. 65번째 컬럼은 비워 둡니다.
 - 모니터 호환성 테스트용으로 `USE_COMPOSITE_SYNC`를 `1'b1`로 바꾸면 `VGA_SYNC_N`에 `vga_hsync & vga_vsync`를 출력합니다. 기본값은 분리 sync 모드(`VGA_SYNC_N=1'b1`)입니다.
 

@@ -165,6 +165,11 @@ module top_typing_system(
                                 vga_text_addr : 16'd0;
     wire [15:0] vga_target_addr = (vga_target_line && (vga_col < LINE_CHARS)) ?
                                   vga_text_addr : 16'd0;
+    wire        vga_cursor_cell = (state == S_PLAY) &&
+                                  vga_user_line &&
+                                  (vga_col < LINE_CHARS) &&
+                                  (vga_text_addr == cursor_ptr) &&
+                                  (cursor_ptr < TARGET_LEN);
 
     wire [15:0] target_cursor_addr = cursor_ptr;
     wire [7:0]  target_cursor_char;
@@ -375,7 +380,12 @@ module top_typing_system(
             vga_cell_char = target_char_row0;
         end else if (vga_user_line && vga_col < LINE_CHARS) begin
             vga_cell_char = user_char_at_addr;
-            if (user_char_typed_at_addr) begin
+            if (vga_cursor_cell) begin
+                vga_cell_char = "_";
+                vga_fg_r = 4'hF;
+                vga_fg_g = 4'hF;
+                vga_fg_b = 4'hF;
+            end else if (user_char_typed_at_addr) begin
                 if (user_char_match_at_addr) begin
                     vga_fg_r = 4'h0;
                     vga_fg_g = 4'hF;

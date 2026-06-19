@@ -37,7 +37,7 @@
 
 `font_rom.v`는 실제 폰트 데이터를 `$readmemh("tools/fontrom.hex", mem)`로 읽습니다. `tools/fontrom.mif`만 있고 `tools/fontrom.hex`가 없으면 VGA 색상 출력이 전부 0으로 합성될 수 있습니다.
 
-VGA 입력 줄의 채점 색상은 `typing_datapath.v`의 문자별 정답 플래그를 `top_typing_system.v`가 읽고, `vga_text_renderer.v`의 foreground RGB 입력으로 넘기는 방식입니다. 목표 본문 줄은 채점 색상을 적용하지 않고 기본 흰색으로 표시합니다.
+VGA 입력 줄의 채점 색상은 `typing_datapath.v`의 문자별 정답 플래그를 `top_typing_system.v`가 읽고, `vga_text_renderer.v`의 foreground RGB 입력으로 넘기는 방식입니다. 목표 본문 줄은 채점 색상을 적용하지 않고 기본 흰색으로 표시합니다. 현재 입력 위치는 입력 줄에 흰색 `_` 커서로 표시합니다.
 
 ## 3) Top-level 지정
 
@@ -200,6 +200,7 @@ Set-Content -LiteralPath 'tools\fontrom.hex' -Value $mem -Encoding ascii
   - 4/5행부터 목표 문장/입력 문장을 쌍으로 표시
   - 본문은 64자 단위로 끊고, 오른쪽 끝 65번째 컬럼은 비워 둠
   - 스크롤 시작 후에는 현재 입력 줄이 중앙 근처에 고정되고 다음 줄이 위로 올라옴
+  - 현재 입력 위치는 입력 줄의 흰색 `_` 커서로 표시
   - 입력 줄에서 타이핑된 글자는 정답이면 초록색, 오답이면 빨간색으로 표시
   - 목표 본문 줄은 색상 채점 없이 흰색으로 표시
 - HEX:
