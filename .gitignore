@@ -2,6 +2,10 @@
 db/
 incremental_db/
 output_files/
+*.qpf
+*.qsf
+*.qws
+*.sdc
 *.rpt
 *.summary
 *.done
@@ -21,9 +25,10 @@ modelsim.ini
 simulation/
 
 # Local/reference materials
+/docs/
 manual/
 reference/
-presentation/
+/presentation/
 tools/*.exe
 
 # OS/editor files
@@ -31,3 +36,4 @@ Thumbs.db
 .DS_Store
 *.bak
 *.tmp
+~$*.pptx
